@@ -1,0 +1,23 @@
+<table border="1" style="width:100%; border-collapse:collapse;">
+    <caption><strong>Talabalar baholari (tahrirlanadigan)</strong></caption>
+    <thead>
+        <tr><th>Ism</th><th>Matematika</th><th>Fizika</th><th>O‘rtacha</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td contenteditable="true">Ali Valiyev</td>
+            <td contenteditable="true" onblur="calcAverage(this)">85</td>
+            <td contenteditable="true" onblur="calcAverage(this)">92</td>
+            <td class="avg">88.5</td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+function calcAverage(cell) {
+    const row = cell.parentNode;
+    const math = parseFloat(row.cells[1].textContent) || 0;
+    const phys = parseFloat(row.cells[2].textContent) || 0;
+    row.cells[3].textContent = ((math + phys) / 2).toFixed(1);
+}
+</script>
